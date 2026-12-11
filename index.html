@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinKing - Rewards</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101322;color:white;font-family:Arial}
+header{padding:22px;background:#1b2035;text-align:center}
+header h1{color:#ffd34e;margin:0}
+.balance{background:#272e48;margin:18px;padding:22px;border-radius:18px;text-align:center}
+.balance h2{color:#ffd34e;font-size:32px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px}
+.card{background:#202943;padding:20px 10px;border-radius:16px;text-align:center}
+.card .emoji{font-size:35px}
+button{background:#ffcc45;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;margin-top:10px}
+.note{color:#b8bfd3;font-size:12px;text-align:center;padding:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 CoinKing</h1>
+<p>Play • Earn • Enjoy</p>
+</header>
+<div class="balance">
+<p>Your Coin Balance</p>
+<h2 id="coins">0 🪙</h2>
+<p>Welcome to CoinKing</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="emoji">🎡</div>
+<h3>Lucky Spin</h3>
+<p>Daily 10 chances</p>
+<button onclick="earn('spin')">Spin</button>
+</div>
+<div class="card">
+<div class="emoji">🎁</div>
+<h3>Scratch Card</h3>
+<p>Daily 10 chances</p>
+<button onclick="earn('scratch')">Scratch</button>
+</div>
+<div class="card">
+<div class="emoji">📺</div>
+<h3>Watch Ads</h3>
+<p>Daily 10 chances</p>
+<button onclick="alert('Rewarded ads will be connected after ad network approval.')">Watch</button>
+</div>
+<div class="card">
+<div class="emoji">🎲</div>
+<h3>Ludo</h3>
+<p>Free play</p>
+<button onclick="alert('Ludo game is coming soon!')">Play</button>
+</div>
+</div>
+<p class="note">CoinKing • Rewards Gaming Platform</p>
+<script>
+let coins=0;
+let counts={spin:0,scratch:0};
+function earn(type){
+ if(counts[type]>=10){
+ alert("Daily limit completed!");
+ return;
+ }
+ counts[type]++;
+ coins++;
+ document.getElementById("coins").innerText=coins+" 🪙";
+ alert("You earned 1 demo coin!");
+}
+</script>
+</body>
+</html>
